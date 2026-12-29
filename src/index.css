@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Burkina Faso inspired palette — high daylight contrast */
+  --color-bf-green: #008A3E;
+  --color-bf-green-dark: #006B30;
+  --color-bf-green-soft: #EBF5EE;
+  --color-bf-red: #C81E2B;
+  --color-bf-red-dark: #A01520;
+  --color-bf-red-soft: #FCEEEF;
+  --color-bf-gold: #F2C200;
+  --color-bf-gold-deep: #B48300;
+  --color-bf-gold-soft: #FEF8DF;
+
+  --color-canvas: #F8F9F7;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F3EF;
+  --color-ink: #121915;
+  --color-ink-muted: #4A554E;
+  --color-ink-subtle: #6A756E;
+  --color-hairline: #E1E5DF;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-bf-green);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+/* Subtle Burkina Faso horizontal tricolor rule */
+.logoba-tricolor {
+  background: linear-gradient(
+    90deg,
+    #C81E2B 0%,
+    #C81E2B 33.33%,
+    #F2C200 33.33%,
+    #F2C200 66.66%,
+    #008A3E 66.66%,
+    #008A3E 100%
+  );
+}

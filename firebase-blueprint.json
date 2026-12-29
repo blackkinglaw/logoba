@@ -1,0 +1,264 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public-safe Logoba user account summary without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["client", "merchant", "driver"] },
+        "kycStatus": { "type": "string", "enum": ["draft", "pending_review", "verified", "rejected"] },
+        "language": { "type": "string", "enum": ["fr", "en"] },
+        "district": { "type": "string", "maxLength": 120 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "kycStatus", "language", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII contact record readable only by owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "phoneMasked": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "KycProfile": {
+      "title": "KycProfile",
+      "description": "Adaptive KYC verification file per role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["client", "merchant", "driver"] },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "verified", "rejected"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "district": { "type": "string", "maxLength": 120 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "idDocumentNumber": { "type": "string", "maxLength": 64 },
+        "businessName": { "type": "string", "maxLength": 100 },
+        "businessCategory": { "type": "string", "maxLength": 60 },
+        "rccmIfu": { "type": "string", "maxLength": 64 },
+        "shopLat": { "type": "number" },
+        "shopLng": { "type": "number" },
+        "vehicleType": { "type": "string", "enum": ["moto", "tricycle", "car", ""] },
+        "vehiclePlate": { "type": "string", "maxLength": 32 },
+        "driverLicenseNumber": { "type": "string", "maxLength": 64 },
+        "attachmentSummary": { "type": "string", "maxLength": 400 },
+        "reviewNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "status", "fullName", "createdAt", "updatedAt"]
+    },
+    "Merchant": {
+      "title": "Merchant",
+      "description": "Local shop, nursery, workshop, wholesaler or service storefront.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["boutique", "atelier", "pepiniere", "services", "grossiste"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "imageKey": { "type": "string", "maxLength": 64 },
+        "wholesaleAvailable": { "type": "boolean" },
+        "isOpen": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "district", "lat", "lng", "isOpen", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog item supporting retail, wholesale, and fractional quantities.",
+      "type": "object",
+      "properties": {
+        "merchantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "merchantName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["boutique", "atelier", "pepiniere", "services", "grossiste"] },
+        "description": { "type": "string", "maxLength": 280 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "allowFractional": { "type": "boolean" },
+        "retailPriceFcfa": { "type": "number" },
+        "wholesalePriceFcfa": { "type": "number" },
+        "wholesaleMinQty": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "imageKey": { "type": "string", "maxLength": 64 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["merchantId", "ownerId", "merchantName", "name", "category", "unit", "retailPriceFcfa", "stockQty", "isAvailable", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Commerce order or parcel delivery mission with payment abstraction.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "merchantId": { "type": "string", "maxLength": 128 },
+        "merchantOwnerId": { "type": "string", "maxLength": 128 },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "orderType": { "type": "string", "enum": ["commerce", "parcel"] },
+        "status": { "type": "string", "enum": ["pending", "accepted_merchant", "ready_pickup", "assigned", "in_transit", "delivered", "cancelled"] },
+        "itemSummary": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 24 },
+        "pickupLabel": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "pickupLandmark": { "type": "string", "maxLength": 140 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffLabel": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "dropoffLandmark": { "type": "string", "maxLength": 140 },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "itemsSubtotalFcfa": { "type": "number" },
+        "deliveryFeeFcfa": { "type": "number" },
+        "totalFcfa": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["orange_money", "wave", "mtn_momo", "cash_on_delivery", "wallet"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending", "paid"] },
+        "paymentRef": { "type": "string", "maxLength": 64 },
+        "deliveryOtp": { "type": "string", "maxLength": 6 },
+        "clientPhoneMasked": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "orderType", "status", "itemSummary", "pickupLabel", "pickupLat", "pickupLng", "dropoffLabel", "dropoffLat", "dropoffLng", "distanceKm", "deliveryFeeFcfa", "totalFcfa", "paymentMethod", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Urban or periurban ride booking (moto, tricycle, car).",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "vehicleType": { "type": "string", "enum": ["moto", "tricycle", "car"] },
+        "status": { "type": "string", "enum": ["requested", "accepted", "arriving", "in_progress", "completed", "cancelled"] },
+        "pickupLabel": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "pickupLandmark": { "type": "string", "maxLength": 140 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffLabel": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "dropoffLandmark": { "type": "string", "maxLength": 140 },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "fareFcfa": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["orange_money", "wave", "mtn_momo", "cash_on_delivery", "wallet"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending", "paid"] },
+        "paymentRef": { "type": "string", "maxLength": 64 },
+        "clientPhoneMasked": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "vehicleType", "status", "pickupLabel", "pickupLat", "pickupLng", "dropoffLabel", "dropoffLat", "dropoffLng", "distanceKm", "durationMin", "fareFcfa", "paymentMethod", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "TrackingPoint": {
+      "title": "TrackingPoint",
+      "description": "Live driver GPS point during an active order or ride.",
+      "type": "object",
+      "properties": {
+        "missionType": { "type": "string", "enum": ["order", "ride"] },
+        "missionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "heading": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["missionType", "missionId", "driverId", "clientId", "lat", "lng", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped mission and status notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "type": { "type": "string", "enum": ["order", "ride", "kyc", "system"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "isRead", "createdAt"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Post-mission customer rating for completed orders or rides.",
+      "type": "object",
+      "properties": {
+        "missionType": { "type": "string", "enum": ["order", "ride"] },
+        "missionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "score": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["missionType", "missionId", "fromUserId", "score", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Public-safe user profile storing role and onboarding state."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII contact details readable only by owner or admin."
+    },
+    "/kyc_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/KycProfile" },
+      "description": "Adaptive KYC profile per account."
+    },
+    "/merchants/{merchantId}": {
+      "schema": { "$ref": "#/entities/Merchant" },
+      "description": "Publicly discoverable local businesses."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Merchant product catalog with retail, wholesale, and fractional units."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Commerce and parcel delivery orders."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/Ride" },
+      "description": "Urban and periurban ride bookings."
+    },
+    "/tracking_points/{pointId}": {
+      "schema": { "$ref": "#/entities/TrackingPoint" },
+      "description": "Live GPS coordinates updated during active missions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications per user."
+    },
+    "/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/Rating" },
+      "description": "Post-delivery and post-ride ratings."
+    }
+  }
+}

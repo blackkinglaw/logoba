@@ -1,0 +1,6 @@
+{
+  "name": "Logoba",
+  "description": "Commerce local, livraison express et mobilité urbaine au Burkina Faso et en Afrique de l'Ouest.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
